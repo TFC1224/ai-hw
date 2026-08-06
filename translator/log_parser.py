@@ -2,12 +2,10 @@
 
 Two backends are supported:
 
-1. **LLM backend** (default) — calls the campus OpenAI-compatible gateway
-   configured in `prompts.py`. This is the production path.
-2. **Regex backend** — a deterministic, offline-only fallback that scans the
-   syslog for attack-type keywords (PortScan / Exploit / DoS / Exfil). It
-   returns a conservative state vector that matches the LLM style as
-   closely as possible.
+1. **Regex backend** (default) — scans syslog for attack-type keywords (PortScan /
+   Exploit / DoS / Exfil). Deterministic, offline, no API key.
+2. **LLM backend** — calls the OpenAI-compatible gateway configured in
+   `prompts.py`. Better semantics for unusual log formats.
 
 The decision of which backend to use is controlled by:
 

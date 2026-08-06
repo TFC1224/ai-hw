@@ -1,12 +1,8 @@
 """Controller configuration: maps defender actions to router CLI commands.
 
-For a real Cisco router, each command would be something like:
-    ssh admin@{router} "access-list 100 deny ip host {src_ip} any"
-
-We intentionally keep the templates *abstract* — fill in the SSH user,
-router hostname, ACL numbers, etc. in this file. Production deployments
-should keep this file out of source control (or at least out of public
-forks) because the templates encode network topology.
+Templates are abstract by default. For a real router, override the SSH target,
+ACL numbers, and interface names before running with --dispatch-backend
+cli_subprocess. Don't commit real router credentials here.
 """
 
 from __future__ import annotations

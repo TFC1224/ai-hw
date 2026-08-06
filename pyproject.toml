@@ -3,14 +3,14 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "autonomous-soc"
+name = "ai-hw"
 version = "0.1.0"
-description = "Automated Security Operations Center powered by game-theoretic search (alpha-beta, MCTS) over live syslog streams"
+description = "Game-theoretic search for syslog-driven network defense (alpha-beta, MCTS, neural value net, LLM prior)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "TFC1224"}]
-keywords = ["soc", "network-security", "syslog", "alpha-beta", "mcts", "fastapi"]
+keywords = ["intrusion-game", "syslog", "alpha-beta", "mcts", "game-tree-search"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: System Administrators",
@@ -36,9 +36,8 @@ llm = ["openai>=1.30"]
 dev = ["pytest-asyncio>=0.23", "mypy>=1.8"]
 
 [project.urls]
-Homepage = "https://github.com/TFC1224/autonomous-soc"
-Research = "https://github.com/TFC1224/ai-hw"
-Issues = "https://github.com/TFC1224/autonomous-soc/issues"
+Homepage = "https://github.com/TFC1224/ai-hw"
+Issues = "https://github.com/TFC1224/ai-hw/issues"
 
 [tool.setuptools.packages.find]
 include = ["decision_engine*", "translator*", "controller*", "simulation_env*"]
