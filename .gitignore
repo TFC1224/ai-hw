@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# 凭据与配置（含明文 API key 的文档）
+实验平台以及api.md
+*.key
+*.pem
+secrets.*
+.env
+
+# 大文件与原始数据
+data/raw/
+data/**/*.csv
+data/**/*.pcap
+data/**/*.parquet
+data/**/*.zip
+data/**/*.tar
+data/**/*.gz
+data/**/*.txt
+data/**/*.arff
+data/**/*.arff
+data/NSL-KDD/
+data/N-UQ-UIDS/
+data/CIC-IDS2017/
+data/feature_mappings/feature_mappings.csv
+repos/
+whl/
+
+# 运行产物
+experiments/**/checkpoints/
+experiments/**/logs/
+experiments/**/runs/
+experiments/runs/
+experiments/runs - 副本/
+experiments/value_network/value_net.pt
+experiments/value_network/train_log.txt
+logs/
+*.log
+calibrate_run.log
+
+# 论文 PDF（仅上传 .md 摘要）
+papers/**/*.pdf
+
+# 文档与报告（不入仓）
+docs/
+papers/
+
+# IDE / 工具
+.idea/
+.vscode/
+.cursor/
+.claude/
+.tmp_aihw_remote/
