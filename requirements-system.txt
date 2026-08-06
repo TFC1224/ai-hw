@@ -1,0 +1,30 @@
+# ai-MCTS system-extension dependencies
+# Install with: pip install -r requirements-system.txt
+#
+# These are the **additional** packages required by the four new
+# subsystems (decision_engine / translator / controller / simulation_env).
+# They sit ALONGSIDE the existing experiments/requirements.txt and do NOT
+# duplicate any of it.
+#
+# - experiments/requirements.txt still drives the academic experiments
+#   (torch, transformers, pandas, matplotlib, ...).
+# - This file drives the production pipeline (FastAPI, HTTP client, ...).
+
+# --- Decision Engine (FastAPI HTTP service) ---
+fastapi>=0.110.0          # Web framework
+uvicorn[standard]>=0.27.0  # ASGI server (with [standard] extras for HTTP tools)
+pydantic>=2.0             # Request/response validation (already pulled by FastAPI)
+
+# --- Controller (syslog tail + HTTP client + subprocess dispatch) ---
+httpx>=0.27.0             # HTTP client used by the controller to call /decide
+# watchdog>=4.0.0         # OPTIONAL: only needed for the event-driven tail mode
+                          # (polling tail works without it)
+
+# --- Translator ---
+# openai>=1.0.0           # OPTIONAL: only needed for the LLM backend.
+                          # Listed in experiments/requirements.txt too — kept here
+                          # so users running ONLY the system pipeline don't need
+                          # to install the full experimental stack.
+
+# --- Testing ---
+# pytest is already in experiments/requirements.txt — no need to duplicate.

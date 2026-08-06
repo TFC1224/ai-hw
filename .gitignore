@@ -49,10 +49,6 @@ calibrate_run.log
 # 论文 PDF（仅上传 .md 摘要）
 papers/**/*.pdf
 
-# 文档与报告（不入仓）
-docs/
-papers/
-
 # IDE / 工具
 .idea/
 .vscode/

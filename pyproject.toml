@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autonomous-soc"
+version = "0.1.0"
+description = "Automated Security Operations Center powered by game-theoretic search (alpha-beta, MCTS) over live syslog streams"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "TFC1224"}]
+keywords = ["soc", "network-security", "syslog", "alpha-beta", "mcts", "fastapi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Networking :: Monitoring",
+]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "pytest>=7.4",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.30"]
+dev = ["pytest-asyncio>=0.23", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://github.com/TFC1224/autonomous-soc"
+Research = "https://github.com/TFC1224/ai-hw"
+Issues = "https://github.com/TFC1224/autonomous-soc/issues"
+
+[tool.setuptools.packages.find]
+include = ["decision_engine*", "translator*", "controller*", "simulation_env*"]
+exclude = ["data*", "experiments*", "system_smoke_tests*", "repos*", "whl*", "docs*"]

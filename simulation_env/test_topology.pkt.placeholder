@@ -1,0 +1,15 @@
+# Cisco Packet Tracer topology placeholder
+#
+# We do NOT commit a real `.pkt` file because:
+#   1. Packet Tracer project files are binary blobs (no diffable history).
+#   2. Cisco's EULA restricts redistribution of bundled assets.
+#
+# To use a real topology, drop your file here as `test_topology.pkt`:
+#
+#   simulation_env/
+#   └── test_topology.pkt        ← add this
+#
+# And configure the SSH endpoint + ACL numbers in:
+#   controller/config.py   (DEFAULT_ROUTER_HOST, DEFAULT_ROUTER_USER, etc.)
+#
+# See simulation_env/README.md for the recommended topology layout.
