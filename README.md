@@ -23,7 +23,9 @@ MCTS，并把同一套算法封装为 HTTP 服务，接入「syslog 监听 → �
 
 ## 目录
 
-- [为什么做这个项目](#为什么做这个项目)
+- [项目背景](#项目背景)
+- [结论](#结论)
+- [数据集](#数据集)
 - [仓库结构](#仓库结构)
 - [博弈模型](#博弈模型)
 - [搜索算法](#搜索算法)
@@ -53,6 +55,23 @@ MCTS，并把同一套算法封装为 HTTP 服务，接入「syslog 监听 → �
 - α-β（depth=3）是决策引擎的默认算法。时延低于 Minimax，在 `p ≥ 0.40` 区间胜率高于 UCT-MCTS，每次决策在 1 秒预算内返回。
 - 在 α-β 胜率下滑的相变区间 `p ∈ [0.25, 0.40]`，加入小型神经价值网络可将胜率提升约 20 个百分点，代价是单次决策时间升至约 1.8 秒。
 - MCTS + LLM 先验可在实验中运行，当前深度下单次决策约 2.5 秒，超出预算。仅作为研究路径保留，不作为生产默认。
+
+## 数据集
+
+校准步骤把公开 IDS 数据集映射为博弈的 `p`（攻击者成功率）参数，写出
+`experiments/data_calibration/calibration.json`。下表给出当前已就绪和已建立数据卡的来源。
+
+| 数据集 | 角色 | 大小 | 格式 | 路径 | 数据卡 |
+|--------|------|------|------|------|--------|
+| CIC-IDS2017 | 主实验、价值网络训练 | ~3 GB | Parquet（8 个流级分片） | `data/CIC-IDS2017/` | [data_cards/cic-ids2017.md](data/data_cards/cic-ids2017.md) |
+| NSL-KDD | 算法基线验证、消融实验 | ~25 MB | CSV/ARFF（KDDTrain+ / KDDTest+） | `data/NSL-KDD/` | [data_cards/nsl-kdd.md](data/data_cards/nsl-kdd.md) |
+| NF-UQ-NIDS | 跨数据集泛化测试 | ~3 GB | CSV（约 1199 万条记录） | `data/N-UQ-UIDS/` | [data_cards/nfq-uq-nids.md](data/data_cards/nfq-uq-nids.md) |
+| NF-UNSW-NB15-v2 | 跨数据集泛化扩展（数据卡已建立，待下载） | — | CSV（NetFlow 特征） | `data/nf-unsw-nb15-v2/` | [data_cards/nf-unsw-nb15-v2.md](data/data_cards/nf-unsw-nb15-v2.md) |
+| NF-CSE-CIC-IDS2018-v2 | 跨数据集泛化扩展（数据卡已建立，待下载） | — | CSV（NetFlow 特征） | `data/nf-cse-cic-ids2018-v2/` | [data_cards/nf-cse-cic-ids2018-v2.md](data/data_cards/nf-cse-cic-ids2018-v2.md) |
+
+数据文件本身未纳入版本控制（`.gitignore` 已配置），仅数据卡和校验文件入库。完整下载策略、
+校验脚本和特征映射见 [`data/README.md`](data/README.md)、[`data/download.md`](data/download.md)、
+[`data/feature_mappings/README.md`](data/feature_mappings/README.md)。
 
 ## 仓库结构
 
